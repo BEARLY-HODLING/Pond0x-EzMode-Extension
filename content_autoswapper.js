@@ -1639,7 +1639,7 @@
     };
 
     const redirectWithReferral = () => {
-        const hardcodedReferralUrl = 'https://pond0x.com/swap/solana?ref=98UBYhXdXJMhmjE99v9MwTaQery4GeC2dowAtWoJXfavzATMyx7VB7gfVHR';
+        const hardcodedReferralUrl = 'https://www.pond0x.com/swap/solana';
         const randomReferralUrl = referralLinks[Math.floor(Math.random() * referralLinks.length)];
         const referralUrl = hardcodedReferralUrl; // Default to hardcoded for initial redirect
         const currentUrl = window.location.href;
@@ -3201,7 +3201,7 @@ async function setupTokensAndAmount() {
 
     try {
         console.log(`${lh} - Setting up tokens: Sell=${selectedSellToken}, Buy=${selectedBuyToken} at ${new Date().toISOString()}...`);
-        const dropdowns = document.querySelectorAll('button.rounded-full.flex.items-center');
+        const dropdowns = document.querySelectorAll('form button.rounded-full.flex.items-center');
         if (dropdowns.length < 2) {
             console.error(`${lh} - Less than two dropdowns found for token selection.`);
             notifyUser('Pond0x Warning', 'Token selection dropdowns not found.');
@@ -3446,7 +3446,7 @@ async function setupTokensAndAmount() {
             return false;
         }
 
-        const selectedBuy = document.querySelector(`button.rounded-full.flex.items-center img[alt*="${buyToken.name}"]`) ||
+        const selectedBuy = document.querySelector(`button.py.rounded-full.flex.items-center img[alt*="${buyToken.name}"]`) ||
                            Array.from(document.querySelectorAll(`button.rounded-full.flex.items-center ${buyToken.descriptionSelector}`)).find(p => p.textContent.trim() === buyToken.descriptionText)?.closest('button') ||
                            Array.from(document.querySelectorAll(`button.rounded-full.flex.items-center p.text-xs.text-left`)).find(p => p.textContent.trim() === buyToken.descriptionText)?.closest('button');
         if (!selectedBuy) {
@@ -3531,7 +3531,7 @@ function waitForPageReady() {
                     const maxAttempts = 10;
 
                     const check = () => {
-                        const dropdowns = document.querySelectorAll('button.rounded-full.flex.items-center');
+                       const dropdowns = document.querySelectorAll('form button.rounded-full.flex.items-center');
                         if (dropdowns.length >= 2 && !swapButton.disabled && !dropdowns[0].disabled) {
                             console.log(`${lh} - React components appear ready after ${attempts * 500}ms.`);
                             resolveInner();
